@@ -1,0 +1,150 @@
+/* style.css
+   Dark modern theme with glassmorphism and subtle tech animations
+   Well-commented and organized.
+*/
+
+:root{
+  --bg: #0b0f14;
+  --panel: rgba(255,255,255,0.03);
+  --muted: #9aa4b2;
+  --accent: #7be1c7;
+  --accent-2: #6ea8ff;
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-blur: 8px;
+  --glass-hover: rgba(255,255,255,0.04);
+  --card-radius: 14px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.6);
+  --transition: 280ms cubic-bezier(.2,.9,.2,1);
+  font-synthesis: none;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#06070a 0%, #0b0f14 100%);
+  color: #e6eef6;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  --cursor-x:0;
+  --cursor-y:0;
+}
+
+/* Layout */
+.container{max-width:1100px;margin:0 auto;padding:3rem 1.25rem}
+.section{padding:4rem 0}
+
+/* NAV */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:60;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(11,15,20,0.75), rgba(11,15,20,0.35));
+  border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:0.7rem 1.25rem}
+.brand a{font-weight:700;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:1rem}
+.nav-links a{color:var(--muted);text-decoration:none;padding:0.35rem 0.6rem;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+.nav-actions{display:flex;gap:0.6rem}
+.icon-btn{border-radius:10px;padding:0.35rem 0.6rem;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);text-decoration:none}
+
+/* Hero */
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
+.headline{font-size:clamp(2rem,5vw,3rem);line-height:1;margin:0;font-weight:800;letter-spacing:-0.02em}
+.subheadline{margin-top:0.5rem;color:var(--accent-2);font-weight:600}
+.summary{color:var(--muted);max-width:50ch;margin:1rem 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.6rem 1rem;border-radius:12px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform var(--transition), box-shadow var(--transition)}
+.btn.small{padding:0.4rem 0.7rem;border-radius:10px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#061018;font-weight:700;box-shadow:0 8px 28px rgba(90,200,170,0.08)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.btn.link{background:transparent;color:var(--accent-2);border:1px dashed rgba(255,255,255,0.02)}
+.btn:active{transform:scale(0.98)}
+/* Magnetic hover visual fallback */
+[data-magnetic]:hover{transform:translateZ(0)}
+
+/* Hero side card */
+.hero-card{background:var(--panel);border-radius:14px;padding:1rem;backdrop-filter:blur(6px);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.card-inner{display:flex;flex-direction:column;gap:0.5rem}
+.stat{padding:0.6rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01),transparent);display:flex;flex-direction:column}
+.stat-number{font-weight:700;color:var(--accent)}
+.stat-label{font-size:0.85rem;color:var(--muted)}
+
+/* SKILLS */
+.section-title{font-weight:800;margin:0 0 0.5rem 0;font-size:1.25rem}
+.section-sub{color:var(--muted);margin-bottom:1rem}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.skill-card{padding:1.1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02);backdrop-filter: blur(6px);transition:transform var(--transition), box-shadow var(--transition)}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(6,12,20,0.6)}
+.skill-icon{font-size:1.7rem;margin-bottom:0.6rem;transition:transform 600ms cubic-bezier(.2,.8,.2,1)}
+.skill-card:hover .skill-icon{transform:translateY(-6px) rotate(-6deg)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:1rem}
+.project-card{padding:1rem;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02);backdrop-filter: blur(6px);transition:transform var(--transition), box-shadow var(--transition);overflow:hidden;position:relative}
+.project-card::after{
+  content:"";
+  position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.08));opacity:0;transition:opacity var(--transition);
+}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(0,0,0,0.7)}
+.project-card:hover::after{opacity:1}
+.project-card-inner{display:flex;flex-direction:column;gap:1rem}
+.project-title{margin:0;font-weight:700}
+.project-desc{color:var(--muted);margin:0}
+.project-tech{font-size:0.85rem;color:var(--muted);opacity:0.9}
+.project-actions{display:flex;gap:0.6rem;align-items:center}
+
+/* Glassmorphism hover (applied by js on hover too) */
+.project-card.glass-hover{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* TIMELINE */
+.timeline{border-left:1px solid rgba(255,255,255,0.03);padding-left:1.2rem;margin-top:1rem;display:flex;flex-direction:column;gap:1.2rem}
+.timeline-item{display:flex;gap:1rem;align-items:flex-start}
+.timeline-marker{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-top:6px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.timeline-content h4{margin:0}
+.timeline-content time{display:block;color:var(--muted);font-size:0.85rem;margin-bottom:0.35rem}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:360px 1fr;gap:1rem;align-items:start;margin-top:1rem}
+.contact-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)}
+.contact-form{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+.form-row{margin-bottom:0.9rem;display:flex;flex-direction:column;gap:0.4rem}
+label{font-size:0.85rem;color:var(--muted)}
+input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:0.6rem;border-radius:8px;color:inherit;outline:none}
+input:focus,textarea:focus{border-color:rgba(123,225,199,0.9);box-shadow:0 6px 18px rgba(123,225,199,0.04)}
+.form-msg{color:var(--accent);min-height:1.2rem}
+
+/* FOOTER */
+.footer{padding:1.8rem 0;border-top:1px solid rgba(255,255,255,0.02);text-align:center;color:var(--muted)}
+
+/* Scroll animations (initial state) */
+[data-animate]{opacity:0;transform:translateY(18px) scale(0.995);transition:opacity 600ms ease, transform 600ms cubic-bezier(.2,.9,.2,1)}
+.in-view{opacity:1;transform:translateY(0) scale(1)}
+
+/* Mobile responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:1rem}
+  .skills-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  .projects-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+
+/* Custom cursor styles */
+#cursor-dot, #cursor-ring{
+  position:fixed;pointer-events:none;left:0;top:0;transform:translate3d(-50%,-50%,0);mix-blend-mode:screen;z-index:9999;transition:width 160ms linear,height 160ms linear,background-color 160ms linear,transform 160ms linear,opacity 220ms linear;
+}
+#cursor-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 6px 18px rgba(123,225,199,0.09)}
+#cursor-ring{width:44px;height:44px;border-radius:50%;border:1px solid rgba(123,225,199,0.15);background:transparent}
+
+/* magnetic visual helpers - subtle scaling when active */
+.magnetic-active{transform:scale(1.04) !important}
